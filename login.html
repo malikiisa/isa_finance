@@ -9,40 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        "surface": "#f8f9ff",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#eff4ff",
-                        "surface-container": "#e5eeff",
-                        "on-surface": "#0b1c30",
-                        "on-surface-variant": "#45464d",
-                        "primary": "#000000",
-                        "secondary": "#006c49",
-                        "secondary-container": "#6cf8bb",
-                        "error": "#ba1a1a",
-                        "outline": "#76777d"
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <script>
-        // Inisialisasi tema
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
+    <script src="assets/js/theme.js"></script>
 </head>
 <body class="bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 antialiased min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-300">
 
@@ -126,7 +93,8 @@
     </footer>
 
     <!-- Auth Logic -->
-    <script src="auth.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/auth.js"></script>
 </body>
 </html>
 

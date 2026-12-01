@@ -17,71 +17,11 @@
     <!-- jsPDF & AutoTable -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        "surface": "#f8f9ff",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-container-low": "#eff4ff",
-                        "surface-container": "#e5eeff",
-                        "on-surface": "#0b1c30",
-                        "on-surface-variant": "#45464d",
-                        "primary": "#000000",
-                        "secondary": "#006c49",
-                        "secondary-container": "#6cf8bb",
-                        "error": "#ba1a1a",
-                        "outline": "#76777d"
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .page-section {
-            display: none;
-        }
-
-        .page-section.active {
-            display: block;
-        }
-
-        .nav-btn.active {
-            color: #0b1c30;
-            font-weight: 600;
-            background-color: #e5eeff;
-            border-radius: 0.5rem;
-        }
-
-        .mobile-nav-btn.active {
-            color: #006c49;
-        }
-
-        /* Hide scrollbar for clean UI */
-        ::-webkit-scrollbar {
-            display: none;
-        }
-
-        * {
-            scrollbar-width: none;
-        }
-    </style>
-    <script>
-        // Inisialisasi tema
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/config.js"></script>
     <!-- Auth Guard -->
-    <script src="auth.js"></script>
+    <script src="assets/js/auth.js"></script>
 </head>
 
 <body
@@ -113,6 +53,10 @@
             </nav>
         </div>
         <div class="flex items-center gap-3">
+            <button onclick="togglePrivacyMode()" title="Sembunyikan / Tampilkan Saldo" aria-label="Sembunyikan / Tampilkan Saldo"
+                class="p-2 text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-low dark:hover:bg-slate-700 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl privacy-toggle-icon">visibility_off</span>
+            </button>
             <button onclick="toggleTheme()" title="Ganti Tema"
                 class="p-2 text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-low dark:hover:bg-slate-700 rounded-full transition-colors flex items-center justify-center">
                 <span class="material-symbols-outlined dark:hidden">dark_mode</span>
@@ -137,11 +81,17 @@
             <span class="material-symbols-outlined text-xl">lock</span>
         </button>
         <span class="font-heading text-lg font-bold" id="mobile-page-title">Beranda</span>
-        <button onclick="toggleTheme()"
-            class="p-1 text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-low dark:hover:bg-slate-700 rounded-full transition-colors flex items-center justify-center">
-            <span class="material-symbols-outlined text-xl dark:hidden">dark_mode</span>
-            <span class="material-symbols-outlined text-xl hidden dark:block">light_mode</span>
-        </button>
+        <div class="flex items-center gap-1">
+            <button onclick="togglePrivacyMode()" title="Sembunyikan / Tampilkan Saldo" aria-label="Sembunyikan / Tampilkan Saldo"
+                class="p-1.5 text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-low dark:hover:bg-slate-700 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl privacy-toggle-icon">visibility_off</span>
+            </button>
+            <button onclick="toggleTheme()" title="Ganti Tema"
+                class="p-1 text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-low dark:hover:bg-slate-700 rounded-full transition-colors flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl dark:hidden">dark_mode</span>
+                <span class="material-symbols-outlined text-xl hidden dark:block">light_mode</span>
+            </button>
+        </div>
     </header>
 
     <!-- Main Content -->
@@ -174,10 +124,12 @@
                     <div class="flex justify-between items-start mb-2">
                         <p class="text-sm text-on-surface-variant dark:text-slate-400 font-medium">Total Saldo (Semua
                             Dompet)</p>
-                        <span
-                            class="material-symbols-outlined text-surface-container-high">account_balance_wallet</span>
+                        <button type="button" onclick="togglePrivacyMode()" title="Sembunyikan / Tampilkan Saldo" aria-label="Sembunyikan / Tampilkan Saldo"
+                            class="p-1 -m-1 text-on-surface-variant dark:text-slate-400 hover:text-secondary dark:hover:text-emerald-400 rounded-lg transition-colors flex items-center justify-center relative z-10">
+                            <span class="material-symbols-outlined text-xl privacy-toggle-icon">visibility_off</span>
+                        </button>
                     </div>
-                    <p class="text-2xl font-bold font-heading mt-2" id="metric-balance">Rp 0</p>
+                    <p class="text-2xl font-bold font-heading mt-2" id="metric-balance">Rp ••••••••</p>
                 </div>
                 <div
                     class="bg-surface-container-lowest dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-outline/5 dark:border-slate-700 relative overflow-hidden">
@@ -187,7 +139,7 @@
                             (Bulan Ini)</p>
                         <span class="material-symbols-outlined text-secondary/30">arrow_downward</span>
                     </div>
-                    <p class="text-2xl font-bold font-heading mt-2 text-secondary" id="metric-income">Rp 0</p>
+                    <p class="text-2xl font-bold font-heading mt-2 text-secondary" id="metric-income">Rp ••••••••</p>
                 </div>
                 <div
                     class="bg-surface-container-lowest dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-outline/5 dark:border-slate-700 relative overflow-hidden">
@@ -197,7 +149,7 @@
                             (Bulan Ini)</p>
                         <span class="material-symbols-outlined text-error/30">arrow_upward</span>
                     </div>
-                    <p class="text-2xl font-bold font-heading mt-2 text-error" id="metric-expense">Rp 0</p>
+                    <p class="text-2xl font-bold font-heading mt-2 text-error" id="metric-expense">Rp ••••••••</p>
                 </div>
             </div>
 
@@ -217,7 +169,7 @@
                     </div>
 
                     <div>
-                        <p class="text-3xl font-bold font-heading text-secondary" id="report-net-cashflow">Rp 0</p>
+                        <p class="text-3xl font-bold font-heading text-secondary" id="report-net-cashflow">Rp ••••••••</p>
                         <div
                             class="flex items-center justify-between text-xs text-on-surface-variant dark:text-slate-400 mt-2 mb-1.5">
                             <span>Tersimpan dari pemasukan</span>
@@ -235,7 +187,7 @@
                         class="flex items-center justify-between pt-3 border-t border-outline/10 dark:border-slate-700 text-xs">
                         <span class="text-on-surface-variant dark:text-slate-400">Rata-rata belanja harian:</span>
                         <strong class="font-heading font-semibold text-on-surface dark:text-slate-200"
-                            id="report-daily-burn">Rp 0</strong>
+                            id="report-daily-burn">Rp ••••••••</strong>
                     </div>
                 </div>
 
@@ -465,14 +417,14 @@
                 <div
                     class="bg-surface-container-lowest dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-outline/5 dark:border-slate-700">
                     <p class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Total Pemasukan</p>
-                    <p class="text-xl font-bold font-heading text-secondary mt-1" id="reports-total-income">Rp 0</p>
+                    <p class="text-xl font-bold font-heading text-secondary mt-1" id="reports-total-income">Rp ••••••••</p>
                     <span class="text-[11px] text-on-surface-variant dark:text-slate-400 block mt-1"
                         id="reports-income-count">0 transaksi masuk</span>
                 </div>
                 <div
                     class="bg-surface-container-lowest dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-outline/5 dark:border-slate-700">
                     <p class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Total Pengeluaran</p>
-                    <p class="text-xl font-bold font-heading text-error mt-1" id="reports-total-expense">Rp 0</p>
+                    <p class="text-xl font-bold font-heading text-error mt-1" id="reports-total-expense">Rp ••••••••</p>
                     <span class="text-[11px] text-on-surface-variant dark:text-slate-400 block mt-1"
                         id="reports-expense-count">0 transaksi keluar</span>
                 </div>
@@ -484,7 +436,7 @@
                         <span id="reports-health-badge"
                             class="px-2 py-0.5 rounded text-[10px] font-semibold bg-secondary/10 text-secondary">Surplus</span>
                     </div>
-                    <p class="text-xl font-bold font-heading mt-1" id="reports-net-cashflow">Rp 0</p>
+                    <p class="text-xl font-bold font-heading mt-1" id="reports-net-cashflow">Rp ••••••••</p>
                     <span class="text-[11px] text-on-surface-variant dark:text-slate-400 block mt-1"
                         id="reports-savings-rate">0% rasio tabungan</span>
                 </div>
@@ -492,7 +444,7 @@
                     class="bg-surface-container-lowest dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-outline/5 dark:border-slate-700">
                     <p class="text-xs text-on-surface-variant dark:text-slate-400 font-medium">Rata-Rata Belanja</p>
                     <p class="text-xl font-bold font-heading text-on-surface dark:text-slate-100 mt-1"
-                        id="reports-burn-rate">Rp 0</p>
+                        id="reports-burn-rate">Rp ••••••••</p>
                     <span class="text-[11px] text-on-surface-variant dark:text-slate-400 block mt-1"
                         id="reports-days-label">per hari aktif</span>
                 </div>
@@ -1013,7 +965,42 @@
 
         </div>
     </div>
-    <script src="app.js?v=5.5"></script>
+    <!-- In-Page Confirmation Modal -->
+    <div id="modal-confirm"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[80] hidden items-center justify-center p-4">
+        <div
+            class="bg-surface-container-lowest dark:bg-slate-800 w-full max-w-sm rounded-2xl shadow-2xl border border-outline/10 dark:border-slate-700 overflow-hidden p-6 text-center">
+            <div class="w-12 h-12 rounded-full bg-error/10 text-error flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-2xl">delete_forever</span>
+            </div>
+            <h3 id="confirm-modal-title" class="font-heading font-semibold text-lg text-on-surface dark:text-slate-100">
+                Konfirmasi Hapus</h3>
+            <p id="confirm-modal-message"
+                class="text-sm text-on-surface-variant dark:text-slate-400 mt-2 leading-relaxed">
+                Apakah Anda yakin ingin menghapus item ini?</p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button type="button" id="confirm-modal-cancel" onclick="resolveConfirmModal(false)"
+                    class="px-4 py-2.5 text-sm font-medium text-on-surface-variant dark:text-slate-300 bg-surface-container-low dark:bg-slate-700 hover:bg-surface-container dark:hover:bg-slate-600 rounded-xl transition-colors">
+                    Batal
+                </button>
+                <button type="button" id="confirm-modal-ok" onclick="resolveConfirmModal(true)"
+                    class="px-4 py-2.5 text-sm font-semibold text-white bg-error hover:opacity-90 rounded-xl shadow-sm active:scale-95 transition-all">
+                    Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Core & Modules -->
+    <script src="assets/js/api.js?v=6.0"></script>
+    <script src="assets/js/ui.js?v=6.0"></script>
+    <script src="assets/js/clock-picker.js?v=6.0"></script>
+    <script src="assets/js/export.js?v=6.0"></script>
+    <script src="assets/js/modules/dashboard.js?v=6.0"></script>
+    <script src="assets/js/modules/transactions.js?v=6.0"></script>
+    <script src="assets/js/modules/reports.js?v=6.0"></script>
+    <script src="assets/js/modules/wallets.js?v=6.0"></script>
+    <script src="assets/js/modules/categories.js?v=6.0"></script>
+    <script src="assets/js/main.js?v=6.0"></script>
 </body>
 
 </html>
