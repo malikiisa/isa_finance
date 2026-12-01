@@ -1,0 +1,27 @@
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.nav-btn.active {
+    color: #0b1c30;
+    font-weight: 600;
+    background-color: #e5eeff;
+    border-radius: 0.5rem;
+}
+
+.mobile-nav-btn.active {
+    color: #006c49;
+}
+
+/* Hide scrollbar for clean UI */
+::-webkit-scrollbar {
+    display: none;
+}
+
+* {
+    scrollbar-width: none;
+}
