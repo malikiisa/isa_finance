@@ -73,17 +73,27 @@ function mapTx(tx) {
     let timeStr = '';
 
     if (tx.dateTime) {
-        const dtStr = String(tx.dateTime);
-        if (dtStr.includes('T')) {
-            const parts = dtStr.split('T');
-            dateStr = parts[0];
-            timeStr = (parts[1] || '').slice(0, 5);
-        } else if (dtStr.includes(' ')) {
-            const parts = dtStr.split(' ');
-            dateStr = parts[0];
-            timeStr = (parts[1] || '').slice(0, 5);
-        } else {
-            dateStr = dtStr;
+        const dtStr = String(tx.dateTime).trim();
+        const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/i.test(dtStr);
+        if (hasTimezone) {
+            const d = new Date(dtStr);
+            if (!isNaN(d.getTime())) {
+                dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                timeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            }
+        }
+        if (!dateStr) {
+            if (dtStr.includes('T')) {
+                const parts = dtStr.split('T');
+                dateStr = parts[0];
+                timeStr = (parts[1] || '').slice(0, 5);
+            } else if (dtStr.includes(' ')) {
+                const parts = dtStr.split(' ');
+                dateStr = parts[0];
+                timeStr = (parts[1] || '').slice(0, 5);
+            } else {
+                dateStr = dtStr;
+            }
         }
     } else if (tx.date) {
         dateStr = tx.date;
